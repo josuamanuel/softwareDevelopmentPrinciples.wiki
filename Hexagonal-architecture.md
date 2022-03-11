@@ -20,13 +20,13 @@ The main difference between ports and adapters are:
 * Ports (information transformation) As technology is fixed for ports... A port is identified by the information in and out. Ex: Giving a customer, return all their contracts.
 * Adapters (technology adapters) are more concern to transform between protocols, keeping the business information the same. Ex: Giving a graphQl query, trigger different Rest end points.
 
-In Santander, this is a spring boot microservice.
+this usually respresents a a spring boot microservice in most of the organizations.
 
 Infraestructure:
 ---------------------------
 * The external part is Infraestructure: API gategways, Command query bus, Web browser, Databases, Mobile App.
 
-In santander: This is API gateway, Bridge, Mobile app.
+Most organizations define this as an API gateway, Bridge, Mobile app.
 
 * Adapters: Adapters can allow us to connect any external system to the Application by implementing an adapter that is able to bridge between both techonologies (the external system vs the application).
 
