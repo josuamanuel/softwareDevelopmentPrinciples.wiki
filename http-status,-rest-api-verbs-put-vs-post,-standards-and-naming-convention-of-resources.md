@@ -1,3 +1,5 @@
+## http status
+
 1xx: Informational - Communicates transfer protocol-level information
 2xx: Success -Indicates that the client’s request was accepted successfully.
 3xx: Redirection - Indicates that the client must take some additional action in order to complete their request.
@@ -169,6 +171,7 @@ Body:
   ]
 }
  
+## Errors
  
 4.- How to communicate Errors in Resources that returns information aggregated (experience MS):
 Experience MS are a little bit different as requirements are trying to tackle client needs. If there is a server error that stops from collecting some but not all of the information, the client can still use this information. Then it will need to respond with a 200. A 500 response will indicate that response data related to the resource can not be used except the error information supplied. Then for this type of services we will need to return in most cases error-handling information in the body:
@@ -192,7 +195,7 @@ Body:
 }
  
  
- 
+## Verbs and general estandards
                
  
 10 Best Practices for Better RESTful API
@@ -397,3 +400,73 @@ DELETE
 Delete
 404 (Not Found), unless you want to delete the whole collection — use with caution.
 200 (OK). 404 (Not Found), if ID not found or invalid.
+
+
+## Query parameters
+
+ 
+https://restfulapi.net/resource-naming/
+ 
+ 
+ 
+Path
+ 
+For the path I have mainly seen hyphen.
+ 
+http://api.example.com/inventory-managemen
+ 
+ 
+Query Parameters:
+ 
+Use underscore
+ 
+customer_type=F&customer_number=1231231&scope=write
+ 
+Why?
+Some systems are case insensitive so camel case searchString=asdasda is not recommended.
+Hyphen used in the path url but not in the identifier of a parameter in the query string. This is due that most languages don’t support variables with –
+ 
+For example:
+ 
+ 
+person = {};
+person.first-name = ‘jose’;       -à It doesn’t work in javascript or other languages.
+ 
+ 
+person = {};
+person.first_name = ‘jose’;       -à OK
+ 
+ 
+second option is camelCase.
+Never use hyphen (=dash)
+ 
+
+
+## URIS
+ 
+We can use any of the three coding:
+ 
+camelCase
+ 
+snake_case
+ 
+spinal-case
+ 
+ 
+Though in general we observe:
+ 
+ 
+URI path: The most common approach is to use spinal-case
+Query Params: snake_case for params names. Values are usually expressed with spinal-case.
+ 
+ 
+The tendency is to use lowercases for the URI though there are some exceptions:
+ 
+Values for query Params could contain Uppercase as they could be reference for which case is important.
+Uri-Path could use camelCase. For example, in gitlab we are referencing physical name files. We could have different files with same that share the same case-insensitive value. So, in order to access the right file we need to specify the file in case sensitive.
+https://uk-gitlab.almuk.santanderuk.corp/caas-core-microservices/card-info-service/blob/development/src/main/java/uk/co/santander/cards/cis/creditcardbalance/service/CreditCardBalanceServiceImpl.java
+ 
+![image](https://user-images.githubusercontent.com/39583890/157983425-33f2d8fb-032d-47a5-9218-e6b4abe08cf3.png)
+
+ 
+ 
