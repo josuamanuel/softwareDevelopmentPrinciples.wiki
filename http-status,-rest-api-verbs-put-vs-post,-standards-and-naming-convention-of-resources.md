@@ -464,7 +464,6 @@ The tendency is to use lowercases for the URI though there are some exceptions:
  
 Values for query Params could contain Uppercase as they could be reference for which case is important.
 Uri-Path could use camelCase. For example, in gitlab we are referencing physical name files. We could have different files with same that share the same case-insensitive value. So, in order to access the right file we need to specify the file in case sensitive.
-https://uk-gitlab.almuk.santanderuk.corp/caas-core-microservices/card-info-service/blob/development/src/main/java/uk/co/santander/cards/cis/creditcardbalance/service/CreditCardBalanceServiceImpl.java
  
 ![image](https://user-images.githubusercontent.com/39583890/157983425-33f2d8fb-032d-47a5-9218-e6b4abe08cf3.png)
 
