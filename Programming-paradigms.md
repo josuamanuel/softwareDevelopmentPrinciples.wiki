@@ -74,7 +74,7 @@ verb -> adjective
 
 ## State diagram
 
-The state diagram is the representation of an entity (draggable objet, traffic light, gear) as a collection of states and how they transition through events. We add another piece of information and it is the Context. The context describes important information we want to track about the entity. The current event and the transition to process is enough information to create a new version of the Context.
+The state diagram is the representation of an entity (draggable objet, traffic light, car gear (functions: up, down. state: first gear, 2nd gear,...)) as a collection of states and how they transition through events. We add another piece of information and it is the Context. The context describes important information we want to track about the entity. The current event and the transition to process is enough information to create a new version of the Context.
 
 The state diagram is the main construct of the program. While in OOP the consumer handle/trigger the controls and indirectly the state... here we invert and it is the state diagram the one that controls the state and the consumer observe the change of state as reaction to events. Input events do not control the state directly and used instead to feed information that help the automata to decide the next state. The consumer sends dummy events (some of them will be considered and some ignored) and the automata dictates the flow back to the consumer. OOP is imperative to handdle the control, Automata is declarative. The state diagram represents the Ojbect representation.
 
